@@ -65,3 +65,31 @@ cd shopping-cart/client
 npm install
 npm run dev
 ```
+
+## Screenshots
+
+### Desktop Hero & VisionOS Spatial Glass Showcase
+![Hero Spatial Showcase](./screenshots/01_hero_spatial_desktop.png)
+
+### Product Catalog Grid & Quick View Hover
+![Product Catalog](./screenshots/02_product_catalog_desktop.png)
+
+### Floating Glassmorphic Bottom Cart Dock & Toast
+![Floating Cart Dock](./screenshots/03_floating_cart_dock.png)
+
+### Live Search Results (`laptop`)
+![Search Results](./screenshots/04_search_laptops.png)
+
+### Quick-View Product Detail Modal & Multi-Photo Gallery
+![Product Quick-View Modal](./screenshots/05_product_quick_view_modal.png)
+
+### Sliding Cart Drawer
+![Cart Drawer Open](./screenshots/06_cart_drawer_open.png)
+
+### Empty Cart State
+![Empty Cart State](./screenshots/07_empty_cart_state.png)
+
+### Mobile Responsive View (`390×844`)
+<p align="center">
+  <img src="./screenshots/08_mobile_view.png" alt="Mobile Responsive View" width="320" />
+</p>
