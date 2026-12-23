@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = import.meta.env.DEV ? "http://localhost:5000" : "/api";
 
 /**
  * Build a cached localhost image URL served by the Express backend.
@@ -24,7 +24,7 @@ async function request(endpoint, options = {}) {
     response = await fetch(url, config);
   } catch {
     throw new Error(
-      "Unable to reach the Cartly API server at http://localhost:5000. Please ensure the backend is running."
+      `Unable to reach the Cartly API server at ${API_BASE_URL}. Please ensure the backend is running.`
     );
   }
 

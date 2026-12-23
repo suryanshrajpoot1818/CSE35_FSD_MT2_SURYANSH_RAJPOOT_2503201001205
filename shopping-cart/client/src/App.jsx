@@ -910,7 +910,11 @@ function App() {
             </p>
           </div>
           <div className="footer-links">
-            <span>API Connected: localhost:5000</span>
+            <span>
+              {import.meta.env.DEV
+                ? "API Connected: localhost:5000"
+                : "API Connected: /api"}
+            </span>
             <span aria-hidden="true">·</span>
             <span>MT2 Practical Project</span>
           </div>

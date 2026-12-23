@@ -643,16 +643,21 @@ app.use((err, req, res, _next) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Cartly API server running at http://localhost:${PORT}`);
-  // Warm up the product cache in the background (non-blocking)
-  getProducts()
-    .then(({ products }) => {
-      console.log(`Cached ${products.length} products from DummyJSON.`);
-      warmThumbnailCache(products);
-    })
-    .catch((err) => {
-      console.warn("Initial product cache warmup skipped:", err.message);
-    });
-});
+// Export Express app for serverless platforms (Vercel Functions / Services)
+module.exports = app;
+
+// Start standalone HTTP server when executed directly (local development)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Cartly API server running at http://localhost:${PORT}`);
+    // Warm up the product + thumbnail caches in the background (non-blocking)
+    getProducts()
+      .then(({ products }) => {
+        console.log(`Cached ${products.length} products from DummyJSON.`);
+        warmThumbnailCache(products);
+      })
+      .catch((err) => {
+        console.warn("Initial product cache warmup skipped:", err.message);
+      });
+  });
+}
